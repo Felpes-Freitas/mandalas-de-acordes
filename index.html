@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mandalas de acordes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <select id="map" aria-label="Mandala"></select>
+    <div id="now" class="now" aria-live="polite">Toque num acorde</div>
+    <button id="gear" class="icon" aria-label="Ajustes" aria-expanded="false" aria-controls="panel">⚙</button>
+  </header>
+
+  <main id="stage" class="stage">
+    <div id="layer" class="layer">
+      <svg id="scene" class="scene" preserveAspectRatio="none" role="img" aria-label="Mandala de acordes interativa">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M1 1L9 5L1 9z" fill="#e8d6b0"/>
+          </marker>
+        </defs>
+        <g class="guides"></g>
+        <g class="ghost"></g>
+        <g class="center">
+          <text class="center-title" x="0" y="-6"></text>
+          <text class="center-sub" x="0" y="40"></text>
+        </g>
+        <g class="edges"></g>
+        <g class="nodes"></g>
+      </svg>
+      <svg id="overlay" class="overlay" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+
+    <div id="touch" class="touch"></div>
+    <div id="legend" class="legend"></div>
+
+    <div class="float">
+      <button id="stop" class="stop" hidden>Parar</button>
+      <button id="zoom-out" class="icon" aria-label="Diminuir zoom">−</button>
+      <button id="zoom-in" class="icon" aria-label="Aumentar zoom">+</button>
+      <button id="recenter" class="icon" aria-label="Centralizar">◎</button>
+    </div>
+
+    <section id="panel" class="panel" role="dialog" aria-label="Ajustes" hidden>
+      <div>
+        <h2>Sobre esta mandala</h2>
+        <p id="about"></p>
+      </div>
+
+      <div id="key-box">
+        <h2>Tonalidade</h2>
+        <select id="key" aria-label="Tonalidade"></select>
+      </div>
+
+      <div>
+        <h2>Ativação</h2>
+        <div class="seg">
+          <button data-setting="activation" data-value="hold">Segurar</button>
+          <button data-setting="activation" data-value="latch">Tocar e manter</button>
+        </div>
+        <p class="hint" id="activation-hint"></p>
+      </div>
+
+      <div>
+        <h2>Transição entre acordes</h2>
+        <div class="seg">
+          <button data-setting="transition" data-value="glide">Deslizar notas</button>
+          <button data-setting="transition" data-value="mix">Misturar volume</button>
+        </div>
+        <p class="hint" id="transition-hint"></p>
+      </div>
+
+      <div>
+        <h2 id="duration-title">Duração ao trocar com um toque</h2>
+        <div class="range">
+          <input id="duration" type="range" min="0" max="3" step="0.1" aria-labelledby="duration-title">
+          <output id="duration-out"></output>
+        </div>
+        <label class="check" title="A transição dura mais quando os acordes estão longe na mandala e menos quando estão perto. O controle acima vira um multiplicador.">
+          <input type="checkbox" id="smart"> Distância inteligente
+          <abbr title="A transição dura mais quando os acordes estão longe na mandala e menos quando estão perto. O controle acima vira um multiplicador.">?</abbr>
+        </label>
+        <p class="hint" id="duration-hint"></p>
+      </div>
+
+      <div>
+        <label class="check" title="Ao arrastar sobre uma linha do grafo, o som vai direto entre os dois acordes das pontas dessa linha, ignorando os acordes por perto.">
+          <input type="checkbox" id="snap"> Seguir linhas
+          <abbr title="Ao arrastar sobre uma linha do grafo, o som vai direto entre os dois acordes das pontas dessa linha, ignorando os acordes por perto.">?</abbr>
+        </label>
+        <p class="hint">Arrastando sobre uma ligação, o som vai só entre os dois acordes dela, mesmo passando perto de outros.</p>
+      </div>
+
+      <div>
+        <h2>Volume</h2>
+        <div class="range">
+          <input id="volume" type="range" min="0" max="1" step="0.01" aria-label="Volume">
+          <output id="volume-out"></output>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
