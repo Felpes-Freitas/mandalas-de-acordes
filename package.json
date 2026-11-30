@@ -1,0 +1,11 @@
+{
+  "name": "mandalas-de-acordes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mandalas de acordes interativas: toque, arraste e module pelo espaço harmônico.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 5173",
+    "test": "node --test"
+  }
+}
